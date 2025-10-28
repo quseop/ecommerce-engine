@@ -3,36 +3,16 @@ mod product;
 
 use actix_web::{
     error, get,
-    middleware::Logger,
     post,
     web::{self, Json, ServiceConfig},
     Result,
 };
+use actix_web::middleware::Logger;
 use serde::{Deserialize, Serialize};
 use shuttle_actix_web::ShuttleActixWeb;
 use sqlx::{FromRow, PgPool};
-
-#[get("/{id}")]
-async fn retrieve(path: web::Path<i32>, state: web::Data<AppState>) -> Result<Json<Todo>> {
-    let todo = sqlx::query_as("SELECT * FROM todos WHERE id = $1")
-        .bind(*path)
-        .fetch_one(&state.pool)
-        .await
-        .map_err(|e| error::ErrorBadRequest(e.to_string()))?;
-
-    Ok(Json(todo))
-}
-
-#[post("")]
-async fn add(todo: web::Json<TodoNew>, state: web::Data<AppState>) -> Result<Json<Todo>> {
-    let todo = sqlx::query_as("INSERT INTO todos(note) VALUES ($1) RETURNING id, note")
-        .bind(&todo.note)
-        .fetch_one(&state.pool)
-        .await
-        .map_err(|e| error::ErrorBadRequest(e.to_string()))?;
-
-    Ok(Json(todo))
-}
+use crate::product::api::product_api::{create_product, ProductAppState};
+use crate::product::repository::product_repo::ProductRepo;
 
 #[derive(Clone)]
 struct AppState {
@@ -48,28 +28,18 @@ async fn main(
         .await
         .expect("Failed to run migrations");
 
-    let state = web::Data::new(AppState { pool });
+    let repo = ProductRepo::new(pool);
+    let state = web::Data::new(ProductAppState { repo });
 
     let config = move |cfg: &mut ServiceConfig| {
         cfg.service(
-            web::scope("/todos")
+            web::scope("/products")
                 .wrap(Logger::default())
-                .service(retrieve)
-                .service(add)
-                .app_data(state),
+                .service(create_product)
+                .app_data(state.clone()),
         );
     };
 
     Ok(config.into())
 }
 
-#[derive(Deserialize)]
-struct TodoNew {
-    pub note: String,
-}
-
-#[derive(Serialize, Deserialize, FromRow)]
-struct Todo {
-    pub id: i32,
-    pub note: String,
-}

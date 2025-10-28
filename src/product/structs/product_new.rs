@@ -8,5 +8,5 @@ pub struct ProductNew {
     pub size: Vec<String>,
     pub description: String,
     pub image_urls: Vec<String>,
-    pub category: ProductCategory,
+    pub category: String,
 }

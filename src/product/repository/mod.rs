@@ -1,1 +1,1 @@
-mod product_repo;
+pub(crate) mod product_repo;

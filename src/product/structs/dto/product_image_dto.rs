@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize)]
+#[derive(sqlx::FromRow, Serialize, Deserialize)]
 pub struct ProductImageDTO {
     pub id: String,
     pub product_id: String,
