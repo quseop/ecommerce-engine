@@ -27,11 +27,11 @@ impl ProductRepo {
         let category = product_dto.category.to_string();
         
         let product_dto: ProductDTO = sqlx::query_as(
-            "INSERT INTO products(id, label, price, description, category)
+            "INSERT INTO products(id, label, price_cents, description, category)
                 VALUES ($1, $2, $3, $4, $5) RETURNING *")
             .bind(&product_dto.id)
             .bind(&product_dto.label)
-            .bind(&product_dto.price)
+            .bind(&product_dto.price_cents)
             .bind(&product_dto.description)
             .bind(category)
             .fetch_one(&self.pg_pool)

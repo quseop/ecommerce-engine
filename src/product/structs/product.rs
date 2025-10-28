@@ -10,7 +10,7 @@ use crate::product::structs::product_new::ProductNew;
 pub struct Product {
     pub id: String,
     pub label: String,
-    pub price: i64,
+    pub price_cents: i64,
     pub size: Vec<String>,
     pub description: String,
     pub image_urls: Vec<String>,
@@ -19,11 +19,11 @@ pub struct Product {
 
 impl Product {
     pub fn new(new_product: &ProductNew) -> Self {
-        let p_category = ProductCategory::from_string(&new_product.category.clone());
+        let p_category = ProductCategory::from_string(new_product.category.clone());
         Self {
             id: Uuid::new_v4().to_string(),
             label: new_product.label.clone(),
-            price: new_product.price.clone(),
+            price_cents: new_product.price_cents.clone(),
             size: new_product.size.clone(),
             description: new_product.description.clone(),
             image_urls: new_product.image_urls.clone(),
@@ -35,7 +35,7 @@ impl Product {
         ProductDTO {
             id: self.id.clone(),
             label: self.label.clone(),
-            price: self.price.clone(),
+            price_cents: self.price_cents.clone(),
             description: self.description.clone(),
             category: self.category.to_string(),
         }
@@ -77,11 +77,11 @@ impl Product {
         Product {
             id: product_dto.id.clone(),
             label: product_dto.label.clone(),
-            price: product_dto.price.clone(),
+            price_cents: product_dto.price_cents.clone(),
             size: sizes.clone(),
             description: product_dto.description.clone(),
             image_urls: images.clone(),
-            category: ProductCategory::from_string(&product_dto.category.clone()),
+            category: ProductCategory::from_string(product_dto.category.clone()),
         }
     }
 }

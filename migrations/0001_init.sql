@@ -6,7 +6,7 @@ DROP TABLE IF EXISTS products;
 CREATE TABLE IF NOT EXISTS products (
     id VARCHAR PRIMARY KEY,
     label VARCHAR(255) NOT NULL,
-    price BIGINT NOT NULL,
+    price_cents BIGINT NOT NULL,
     description TEXT NOT NULL,
     category VARCHAR(50) NOT NULL
 );

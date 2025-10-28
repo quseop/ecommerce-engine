@@ -14,7 +14,7 @@ pub enum ProductCategory {
 impl ProductCategory {
     pub fn to_string(&self) -> String {
         match self { 
-            ProductCategory::TShirt => "T-Shirt".to_string(),
+            ProductCategory::TShirt => "TShirt".to_string(),
             ProductCategory::Shirt => "Shirt".to_string(),
             ProductCategory::Jersey => "Jersey".to_string(),
             ProductCategory::Jacket => "Jacket".to_string(),
@@ -23,7 +23,7 @@ impl ProductCategory {
         }
     }
     
-    pub fn from_string(category: &String) -> ProductCategory {
+    pub fn from_string(category: String) -> ProductCategory {
         match category.as_str() {
             "TShirt" => ProductCategory::TShirt,
             "Shirt" => ProductCategory::Shirt,
