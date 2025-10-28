@@ -39,11 +39,10 @@ impl Product {
         }
     }
 
-    pub fn to_image_dto(&self) -> ProductImageDTO {
-        ProductImageDTO {
-            id: Uuid::new_v4().to_string(),
-            product_id: self.id.clone(),
-            image_url: self.image_urls.clone()[0].clone(),
+    pub fn to_image_dto(&self) -> Vec<ProductImageDTO> {
+        let images: Vec<ProductImageDTO> = Vec::new();
+        loop 0..self.image_urls.len() {
+            
         }
     }
 }
