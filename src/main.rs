@@ -1,5 +1,6 @@
 mod user;
 mod product;
+mod cart;
 
 use actix_web::{
     error, get,
