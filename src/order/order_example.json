@@ -1,0 +1,66 @@
+{
+  "order_id": "ORD-20251102-00123",
+  "user_id": "USR-1045",
+  "status": "processing",
+  "order_date": "2025-11-02T09:15:30Z",
+  "payment": {
+    "method": "credit_card",
+    "transaction_id": "TXN-987654321",
+    "amount": 159.99,
+    "currency": "ZAR",
+    "status": "paid"
+  },
+  "shipping": { // SHIPPING
+    "method": "standard",
+    "cost": 5.99,
+    "address": {
+      "recipient_name": "Jane Doe",
+      "line1": "45 Maple Street",
+      "line2": "Apartment 4B",
+      "city": "Brooklyn",
+      "state": "NY",
+      "postal_code": "11211",
+      "country": "US",
+      "phone": "+1-212-555-0145"
+    },
+    "tracking_number": "TRK-555991010",
+    "estimated_delivery": "2025-11-06T00:00:00Z"
+  },
+  "items": [
+    {
+      "item_id": "ITM-001",
+      "product_id": "PROD-TSHIRT-001",
+      "name": "Classic Cotton T-Shirt",
+      "variant": {
+        "size": "M",
+        "color": "White"
+      },
+      "quantity": 2,
+      "unit_price": 25.00,
+      "discount": 0,
+      "subtotal": 50.00,
+      "image_url": "https://cdn.example.com/products/tshirt-white.jpg"
+    },
+    {
+      "item_id": "ITM-002",
+      "product_id": "PROD-JACKET-009",
+      "name": "Denim Jacket",
+      "variant": {
+        "size": "L",
+        "color": "Blue"
+      },
+      "quantity": 1,
+      "unit_price": 99.99,
+      "discount": 0,
+      "subtotal": 99.99,
+      "image_url": "https://cdn.example.com/products/denim-jacket.jpg"
+    }
+  ],
+  "subtotal": 149.99,
+  "tax": 4.01,
+  "shipping_cost": 5.99,
+  "total": 159.99,
+  "notes": "Please deliver between 9 AM and 5 PM.",
+  "created_at": "2025-11-02T09:15:30Z",
+  "updated_at": "2025-11-02T09:17:45Z"
+}

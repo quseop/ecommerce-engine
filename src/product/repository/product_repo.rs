@@ -18,7 +18,7 @@ impl ProductRepo {
         Self { pg_pool }
     }
 
-    pub async fn add_transactions(&self, new_product: Json<ProductNew>) -> Result<Product> {
+    pub async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
         let product:Product = Product::new(&new_product);
         let product_dto: ProductDTO = product.to_dto();
         let image_dto: Vec<ProductImageDTO> = product.to_image_dto();

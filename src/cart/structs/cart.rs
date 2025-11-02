@@ -1,8 +1,10 @@
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 use crate::cart::structs::cart_item::CartItem;
 use crate::cart::structs::dto::cart_new::CartNew;
 use crate::cart::structs::schema::cart_db::CartDB;
 
+#[derive(Serialize, Deserialize)]
 pub struct Cart {
     pub id: String,
     pub user_id: String,
@@ -13,12 +15,27 @@ pub struct Cart {
 
 impl Cart {
     pub fn new(new_cart: &CartNew) -> Self {
+        let id = Uuid::new_v4().to_string();
+
+        let items: Vec<CartItem> = new_cart
+            .items
+            .iter()
+            .map(|cart_item| CartItem {
+                id: Uuid::new_v4().to_string(),
+                cart_id: id.clone(),
+                product_id: cart_item.product_id.clone(),
+                quantity: cart_item.quantity,
+                unit_price_cents: cart_item.unit_price_cents,
+                total_cents: cart_item.total_cents,
+            })
+            .collect();
+        
         Self {
-            id: Uuid::new_v4().to_string(),
+            id: id.clone(),
             user_id: new_cart.user_id.clone(),
             quantity: new_cart.quantity,
             total_amount_cents: new_cart.total_amount_cents,
-            items: new_cart.items.clone()
+            items: items.clone()
         }
     }
 

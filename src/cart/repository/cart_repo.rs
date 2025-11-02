@@ -7,11 +7,17 @@ use crate::cart::structs::cart_item::CartItem;
 use crate::cart::structs::dto::cart_new::CartNew;
 use crate::cart::structs::schema::cart_db::CartDB;
 
+#[derive(Clone)]
 pub struct CartRepository {
     pool: PgPool
 }
 
 impl CartRepository {
+    
+    pub fn new(pool: PgPool) -> Self {
+        Self { pool }
+    }
+    
     pub async fn create_cart(&self, new_cart: Json<CartNew>) -> actix_web::Result<Cart> {
         let cart = Cart::new(&new_cart);
         let cart_to_db = cart.to_db();

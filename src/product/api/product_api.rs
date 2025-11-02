@@ -1,13 +1,9 @@
 use actix_web::{post, web, Result};
 use actix_web::web::Json;
-
+use crate::product::product_state::ProductAppState;
 use crate::product::repository::product_repo::ProductRepo;
 use crate::product::structs::product::Product;
 use crate::product::structs::product_new::ProductNew;
-
-pub struct ProductAppState {
-    pub repo: ProductRepo
-}
 
 #[post("/")]
 pub async fn create_product(
@@ -19,7 +15,7 @@ pub async fn create_product(
 
     let product = state
         .repo
-        .add_transactions(payload)
+        .add_product(payload)
         .await?;
 
     Ok(Json(product))
