@@ -1,24 +1,23 @@
 use actix_web::error::ErrorInternalServerError;
 use actix_web::web::Json;
+use async_trait::async_trait;
 use futures::future::try_join_all;
 use sqlx::PgPool;
+use crate::cart::repository::interface::cart_repo::CartRepository;
 use crate::cart::structs::cart::Cart;
 use crate::cart::structs::cart_item::CartItem;
 use crate::cart::structs::dto::cart_new::CartNew;
 use crate::cart::structs::schema::cart_db::CartDB;
 
 #[derive(Clone)]
-pub struct CartRepository {
+pub struct PostgresCartRepository {
     pool: PgPool
 }
 
-impl CartRepository {
+#[async_trait]
+impl CartRepository for PostgresCartRepository {
     
-    pub fn new(pool: PgPool) -> Self {
-        Self { pool }
-    }
-    
-    pub async fn create_cart(&self, new_cart: Json<CartNew>) -> actix_web::Result<Cart> {
+    async fn create_cart(&self, new_cart: Json<CartNew>) -> actix_web::Result<Cart> {
         let cart = Cart::new(&new_cart);
         let cart_to_db = cart.to_db();
 

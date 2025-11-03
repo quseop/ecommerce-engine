@@ -10,7 +10,7 @@
     "currency": "ZAR",
     "status": "paid"
   },
-  "shipping": { // SHIPPING
+  "shipping": {
     "method": "standard",
     "cost": 5.99,
     "address": {

@@ -1,7 +1,6 @@
 use actix_web::post;
 use actix_web::web::Json;
 pub(crate) use crate::cart::cart_state::CartAppState;
-use crate::cart::repository::cart_repo::CartRepository;
 use crate::cart::structs::cart::Cart;
 use crate::cart::structs::dto::cart_new::CartNew;
 

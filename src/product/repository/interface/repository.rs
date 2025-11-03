@@ -4,6 +4,6 @@ use crate::product::structs::product::Product;
 use crate::product::structs::product_new::ProductNew;
 
 #[async_trait]
-pub trait Repository {
+pub trait ProductRepository {
     async fn add_product(&self, new_product: Json<ProductNew>) -> actix_web::Result<Product>;
 }

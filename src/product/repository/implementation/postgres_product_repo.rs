@@ -8,7 +8,7 @@ use crate::product::structs::dto::product_dto::ProductDTO;
 use crate::product::structs::dto::product_image_dto::ProductImageDTO;
 use crate::product::structs::dto::product_size_dto::ProductSizeDTO;
 use futures::future::try_join_all;
-use crate::product::repository::base::repository::Repository;
+use crate::product::repository::interface::repository::{ProductRepository};
 
 #[derive(Clone)]
 pub struct PostgresProductRepo {
@@ -16,7 +16,7 @@ pub struct PostgresProductRepo {
 }
 
 #[async_trait]
-impl Repository for PostgresProductRepo {
+impl ProductRepository for PostgresProductRepo {
     async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
         let product:Product = Product::new(&new_product);
         let product_dto: ProductDTO = product.to_dto();

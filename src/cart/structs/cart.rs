@@ -4,9 +4,11 @@ use crate::cart::structs::cart_item::CartItem;
 use crate::cart::structs::dto::cart_new::CartNew;
 use crate::cart::structs::schema::cart_db::CartDB;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Cart {
-    pub id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "_id", default)]
+    pub id: Option<String>,
     pub user_id: String,
     pub quantity: i32,
     pub total_amount_cents: i64,
@@ -31,7 +33,7 @@ impl Cart {
             .collect();
         
         Self {
-            id: id.clone(),
+            id: Some(id.clone()),
             user_id: new_cart.user_id.clone(),
             quantity: new_cart.quantity,
             total_amount_cents: new_cart.total_amount_cents,
@@ -40,8 +42,9 @@ impl Cart {
     }
 
     pub fn to_db(&self) -> CartDB {
+
         CartDB {
-            id: self.id.clone(),
+            id: self.id.clone().unwrap().clone(),
             user_id: self.user_id.clone(),
             quantity: self.quantity,
             total_amount_cents: self.total_amount_cents,
@@ -50,7 +53,7 @@ impl Cart {
 
     pub fn from_db(cart_db: CartDB, items: Vec<CartItem>) -> Self {
         Self {
-            id: cart_db.id,
+            id: Some(cart_db.id),
             user_id: cart_db.user_id,
             quantity: cart_db.quantity,
             total_amount_cents: cart_db.total_amount_cents,
