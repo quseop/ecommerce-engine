@@ -18,8 +18,7 @@ use crate::cart::api::cart_api::create_cart;
 use crate::product::api::product_api::{create_product};
 use crate::product::product_state::ProductAppState;
 use crate::product::repository::mongo_product_repo::MongoProductRepo;
-use crate::product::repository::product_repo::ProductRepo;
-
+use crate::product::repository::postgres_product_repo::PostgresProductRepo;
 
 const DB_NAME: &str = "agapao_db";
 const COLL_NAME: &str = "products";
@@ -44,9 +43,12 @@ async fn main(
             collection: COLL_NAME.to_string()
         }
     );
+    let postgres_repo = Arc::new(
+        PostgresProductRepo { pg_pool: pool }
+    );
 
     let state = web::Data::new(ProductAppState {
-        repo: mongo_repo
+        repo: postgres_repo
     });
 
     let config = move |cfg: &mut ServiceConfig| {

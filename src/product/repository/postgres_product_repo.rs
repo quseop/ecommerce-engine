@@ -11,12 +11,12 @@ use futures::future::try_join_all;
 use crate::product::repository::base::repository::Repository;
 
 #[derive(Clone)]
-pub struct ProductRepo {
-    pub(crate) pg_pool: PgPool
+pub struct PostgresProductRepo {
+    pub pg_pool: PgPool
 }
 
 #[async_trait]
-impl Repository for ProductRepo {
+impl Repository for PostgresProductRepo {
     async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
         let product:Product = Product::new(&new_product);
         let product_dto: ProductDTO = product.to_dto();
