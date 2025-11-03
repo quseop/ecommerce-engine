@@ -1,13 +1,9 @@
-use crate::product::repository::product_repo::ProductRepo;
+use std::sync::Arc;
+use crate::product::repository::base::repository::Repository;
 
 #[derive(Clone)]
 pub struct ProductAppState {
-    pub repo: ProductRepo
+    pub repo: Arc<dyn Repository + Send + Sync>,
 }
 
-impl ProductAppState {
-    pub fn new(repo: ProductRepo) -> Self {
-        Self { repo }
-    }
-}
 

@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use crate::product::structs::category::ProductCategory;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct ProductNew {
     pub label: String,
     pub price_cents: i64,

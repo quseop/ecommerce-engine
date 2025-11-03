@@ -1,5 +1,6 @@
 {
   "atlas_admin" : {
     "hello_db_user": "TR9x9lRW6WpWEziw"
-  }
+  },
+  "conection_string": "mongodb+srv://hello_db_user:TR9x9lRW6WpWEziw@agapao-cluster.cbigz2h.mongodb.net/?appName=agapao-cluster"
 }

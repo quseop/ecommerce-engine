@@ -3,22 +3,21 @@ use crate::product::structs::product::Product;
 use crate::product::structs::product_new::ProductNew;
 use actix_web::{web::Json, Result};
 use actix_web::error::ErrorInternalServerError;
+use async_trait::async_trait;
 use crate::product::structs::dto::product_dto::ProductDTO;
 use crate::product::structs::dto::product_image_dto::ProductImageDTO;
 use crate::product::structs::dto::product_size_dto::ProductSizeDTO;
 use futures::future::try_join_all;
+use crate::product::repository::base::repository::Repository;
 
 #[derive(Clone)]
 pub struct ProductRepo {
-    pg_pool: PgPool
+    pub(crate) pg_pool: PgPool
 }
 
-impl ProductRepo {
-    pub fn new(pg_pool: PgPool) -> Self {
-        Self { pg_pool }
-    }
-
-    pub async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
+#[async_trait]
+impl Repository for ProductRepo {
+    async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
         let product:Product = Product::new(&new_product);
         let product_dto: ProductDTO = product.to_dto();
         let image_dto: Vec<ProductImageDTO> = product.to_image_dto();

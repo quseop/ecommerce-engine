@@ -1,7 +1,6 @@
 use actix_web::{post, web, Result};
 use actix_web::web::Json;
 use crate::product::product_state::ProductAppState;
-use crate::product::repository::product_repo::ProductRepo;
 use crate::product::structs::product::Product;
 use crate::product::structs::product_new::ProductNew;
 

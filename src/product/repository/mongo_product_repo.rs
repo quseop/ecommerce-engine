@@ -1,0 +1,32 @@
+use actix_web::{web::Json, Result};
+use actix_web::web::Data;
+use async_trait::async_trait;
+use mongodb::Client;
+use crate::product::repository::base::repository::Repository;
+use crate::product::structs::product::Product;
+use crate::product::structs::product_new::ProductNew;
+
+#[derive(Clone)]
+pub struct MongoProductRepo {
+    pub client: Data<Client>,
+    pub db: String,
+    pub collection: String,
+}
+
+#[async_trait]
+impl Repository for MongoProductRepo {
+
+    async fn add_product(&self, new_product: Json<ProductNew>) -> Result<Product> {
+        let collection = self.client.database(&self.db).collection(&self.collection);
+        let product: Product = Product::new(&new_product);
+
+        let result = collection.insert_one(product.clone()).await;
+
+        match result {
+            Ok(_) => Ok(product),
+            Err(err) => Err(
+                actix_web::error::ErrorInternalServerError(err.to_string())
+            )
+        }
+    }
+}

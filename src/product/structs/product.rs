@@ -6,7 +6,7 @@ use crate::product::structs::dto::product_image_dto::ProductImageDTO;
 use crate::product::structs::dto::product_size_dto::ProductSizeDTO;
 use crate::product::structs::product_new::ProductNew;
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct Product {
     pub id: String,
     pub label: String,

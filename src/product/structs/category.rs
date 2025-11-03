@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use sqlx::{Decode, Encode, Type};
 
-#[derive(Deserialize, Serialize, Clone, Debug, Type)]
+#[derive(Deserialize, Serialize, Clone, Debug, Type, PartialEq, Eq,)]
 pub enum ProductCategory {
     TShirt,
     Shirt,

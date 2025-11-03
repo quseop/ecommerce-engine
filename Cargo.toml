@@ -14,3 +14,5 @@ sqlx = "0.8.2"
 tokio = "1.26.0"
 uuid = { version = "1.18.1", features = ["serde", "v4"] }
 futures = "0.3"
+mongodb = {version = "3.3.0"}
+async-trait = "0.1.89"
