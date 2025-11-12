@@ -1,3 +1,3 @@
-mod structs;
+mod models;
 mod api;
 mod repository;

@@ -4,10 +4,10 @@ use async_trait::async_trait;
 use futures::future::try_join_all;
 use sqlx::PgPool;
 use crate::cart::repository::interface::cart_repo::CartRepository;
-use crate::cart::structs::cart::Cart;
-use crate::cart::structs::cart_item::CartItem;
-use crate::cart::structs::dto::cart_new::CartNew;
-use crate::cart::structs::schema::cart_db::CartDB;
+use crate::cart::models::cart::Cart;
+use crate::cart::models::cart_item::CartItem;
+use crate::cart::models::dto::cart_new::CartNew;
+use crate::cart::models::domain::cart_db::CartDB;
 
 #[derive(Clone)]
 pub struct PostgresCartRepository {

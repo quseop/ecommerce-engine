@@ -1,12 +1,12 @@
 use sqlx::PgPool;
-use crate::product::structs::product::Product;
-use crate::product::structs::product_new::ProductNew;
+use crate::product::models::product::Product;
+use crate::product::models::product_new::ProductNew;
 use actix_web::{web::Json, Result};
 use actix_web::error::ErrorInternalServerError;
 use async_trait::async_trait;
-use crate::product::structs::dto::product_dto::ProductDTO;
-use crate::product::structs::dto::product_image_dto::ProductImageDTO;
-use crate::product::structs::dto::product_size_dto::ProductSizeDTO;
+use crate::product::models::dto::product_dto::ProductDTO;
+use crate::product::models::dto::product_image_dto::ProductImageDTO;
+use crate::product::models::dto::product_size_dto::ProductSizeDTO;
 use futures::future::try_join_all;
 use crate::product::repository::interface::repository::{ProductRepository};
 

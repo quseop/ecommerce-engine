@@ -1,7 +1,7 @@
 use actix_web::web::Json;
 use async_trait::async_trait;
-use crate::cart::structs::cart::Cart;
-use crate::cart::structs::dto::cart_new::CartNew;
+use crate::cart::models::cart::Cart;
+use crate::cart::models::dto::cart_new::CartNew;
 
 #[async_trait]
 pub trait CartRepository {

@@ -3,8 +3,8 @@ use actix_web::web::Json;
 use async_trait::async_trait;
 use mongodb::Client;
 use crate::cart::repository::interface::cart_repo::CartRepository;
-use crate::cart::structs::cart::Cart;
-use crate::cart::structs::dto::cart_new::CartNew;
+use crate::cart::models::cart::Cart;
+use crate::cart::models::dto::cart_new::CartNew;
 
 #[derive(Clone)]
 pub struct MongoCartRepo {
@@ -33,9 +33,7 @@ impl CartRepository for MongoCartRepo {
 impl MongoCartRepo {
     pub fn new(client: web::Data<Client>, db: String) -> Self {
         Self {
-            client,
-            db,
-            collection: "carts".to_string(),
+            client, db, collection: "carts".to_string(),
         }
     }
 }

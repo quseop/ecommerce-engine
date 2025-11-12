@@ -1,8 +1,8 @@
 use actix_web::post;
 use actix_web::web::Json;
 pub(crate) use crate::cart::cart_state::CartAppState;
-use crate::cart::structs::cart::Cart;
-use crate::cart::structs::dto::cart_new::CartNew;
+use crate::cart::models::cart::Cart;
+use crate::cart::models::dto::cart_new::CartNew;
 
 #[post("/")]
 pub async fn create_cart(

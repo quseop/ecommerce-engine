@@ -1,8 +1,8 @@
 use actix_web::{post, web, Result};
 use actix_web::web::Json;
 use crate::product::product_state::ProductAppState;
-use crate::product::structs::product::Product;
-use crate::product::structs::product_new::ProductNew;
+use crate::product::models::product::Product;
+use crate::product::models::product_new::ProductNew;
 
 #[post("/")]
 pub async fn create_product(
